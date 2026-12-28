@@ -10,6 +10,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -66,6 +67,11 @@ def main():
     (target / loader.name).write_text(text + "\n" + joiner.replace("__FILES__", json.dumps(files)),
                                       encoding="utf-8", newline="\n")
     shutil.copytree(Path(__file__).parent.parent / "pages", args.site, dirs_exist_ok=True)
+    icons = (Path(__file__).parent / "icons.html").read_text(encoding="utf-8")
+    for name in ("index.html", "photos.html"):
+        page = args.site / name
+        text = re.sub(r"[ \t]*<link[^>]*rel=[\"'](?:shortcut )?icon[\"'][^>]*>\n?", "", page.read_text(encoding="utf-8"))
+        page.write_text(text.replace("</head>", icons + "</head>", 1), encoding="utf-8", newline="\n")
     (args.site / ".nojekyll").touch()
 
     sizes = {p: p.stat().st_size for p in args.site.rglob("*") if p.is_file()}

@@ -65,6 +65,7 @@ def main():
     text = loader.read_text(encoding="utf-8")
     (target / loader.name).write_text(text + "\n" + joiner.replace("__FILES__", json.dumps(files)),
                                       encoding="utf-8", newline="\n")
+    shutil.copytree(Path(__file__).parent.parent / "pages", args.site, dirs_exist_ok=True)
     (args.site / ".nojekyll").touch()
 
     sizes = {p: p.stat().st_size for p in args.site.rglob("*") if p.is_file()}

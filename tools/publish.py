@@ -72,6 +72,15 @@ def main():
         page = args.site / name
         text = re.sub(r"[ \t]*<link[^>]*rel=[\"'](?:shortcut )?icon[\"'][^>]*>\n?", "", page.read_text(encoding="utf-8"))
         page.write_text(text.replace("</head>", icons + "</head>", 1), encoding="utf-8", newline="\n")
+
+    # The browser keeps files for ten minutes: with their content in the address, a new page never meets an old loader.
+    page = args.site / "index.html"
+    text = page.read_text(encoding="utf-8")
+    for name in (f"Build/{loader.name}", "texts.json"):
+        if (args.site / name).exists():
+            version = hashlib.sha256((args.site / name).read_bytes()).hexdigest()[:8]
+            text = text.replace(f'"{name}"', f'"{name}?{version}"')
+    page.write_text(text, encoding="utf-8", newline="\n")
     (args.site / ".nojekyll").touch()
 
     sizes = {p: p.stat().st_size for p in args.site.rglob("*") if p.is_file()}

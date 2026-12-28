@@ -1,0 +1,21 @@
+# Kirovohrad, 8 January 1944
+
+A 3D reconstruction of Velyka Perspektyvna Street as it stood after the battle for the city, made from period photographs.
+It runs in a desktop browser: https://unitydev-ai.github.io/kirovohrad-1944/
+
+3D-реконструкція вулиці Великої Перспективної після боїв за місто, зроблена за історичними фотографіями.
+Працює в браузері на комп'ютері.
+
+This repository holds only the published site. The branch `gh-pages` is what visitors see; it is a single commit that every release replaces, so old builds do not pile up in the history.
+
+## Publishing a build
+
+```
+python tools/publish.py path/to/Builds/Web site
+```
+
+GitHub takes no file over 100 MB, and Pages sends no `Content-Encoding` for files compressed in advance. So `publish.py` cuts the gzipped build into parts of 20 MB, and `tools/parts.js`, which it adds to Unity's loader, joins and unpacks them in the browser. Downloaded parts stay in the browser's cache, and the next release downloads only the parts that changed.
+
+`placeholder/` is the page shown until the first release.
+
+The fonts are Sofia Sans, under the SIL Open Font License (`placeholder/SofiaSans-OFL.txt`).

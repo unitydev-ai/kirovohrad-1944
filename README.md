@@ -1,10 +1,10 @@
 # Kirovohrad, 8 January 1944
 
 A 3D reconstruction of Velyka Perspektyvna Street as it stood after the battle for the city, made from period photographs.
-It is made for desktop browsers and is not published yet; until then a placeholder page is at https://unitydev-ai.github.io/kirovohrad-1944/
+It runs in a desktop browser: https://unitydev-ai.github.io/kirovohrad-1944/
 
 3D-реконструкція вулиці Великої Перспективної після боїв за місто, зроблена за історичними фотографіями.
-Розрахована на браузер на комп'ютері. Сцену ще не опубліковано.
+Працює в браузері на комп'ютері.
 
 This repository holds only the published site. The branch `gh-pages` is what visitors see; it is a single commit that every release replaces, so old builds do not pile up in the history.
 
@@ -18,7 +18,7 @@ GitHub takes no file over 100 MB, and Pages sends no `Content-Encoding` for file
 
 `pages/` is added to every release: `photos.html` lists the photographs with their sources and tells rights holders where to write.
 
-`placeholder/` is the page shown until the first release.
+`placeholder/` is the page to show when the scene has to be taken down.
 
 ## Photographs
 

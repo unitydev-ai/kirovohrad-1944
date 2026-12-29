@@ -9,9 +9,9 @@
 **[Відкрити сцену в браузері](https://unitydev-ai.github.io/kirovohrad-1944/)**
 
 <p>
-  <a href="posters/poster-1.jpg"><img src="posters/poster-1.jpg" width="32%" alt="Постер: танк перед вигорілим будинком з аркою"></a>
-  <a href="posters/poster-2.jpg"><img src="posters/poster-2.jpg" width="32%" alt="Постер: фото 1944 року поруч із 3D-моделлю"></a>
-  <a href="posters/poster-4.jpg"><img src="posters/poster-4.jpg" width="32%" alt="Постер: вулиця Велика Перспективна взимку 1944 року"></a>
+  <a href="posters/poster-1.jpg"><img src="posters/small/poster-1.jpg" width="32%" alt="Постер: танк перед вигорілим будинком з аркою"></a>
+  <a href="posters/poster-2.jpg"><img src="posters/small/poster-2.jpg" width="32%" alt="Постер: фото 1944 року поруч із 3D-моделлю"></a>
+  <a href="posters/poster-4.jpg"><img src="posters/small/poster-4.jpg" width="32%" alt="Постер: вулиця Велика Перспективна взимку 1944 року"></a>
 </p>
 
 ## Що тут відбувається
@@ -66,9 +66,9 @@ A 3D reconstruction of Velyka Perspektyvna Street in Kirovohrad (now Kropyvnytsk
 **[Open the scene in your browser](https://unitydev-ai.github.io/kirovohrad-1944/)**
 
 <p>
-  <a href="posters/poster-1.jpg"><img src="posters/poster-1.jpg" width="32%" alt="Poster: the tank in front of the burnt-out building with the arch"></a>
-  <a href="posters/poster-2.jpg"><img src="posters/poster-2.jpg" width="32%" alt="Poster: a photograph of 1944 next to the 3D model"></a>
-  <a href="posters/poster-4.jpg"><img src="posters/poster-4.jpg" width="32%" alt="Poster: Velyka Perspektyvna Street in the winter of 1944"></a>
+  <a href="posters/poster-1.jpg"><img src="posters/small/poster-1.jpg" width="32%" alt="Poster: the tank in front of the burnt-out building with the arch"></a>
+  <a href="posters/poster-2.jpg"><img src="posters/small/poster-2.jpg" width="32%" alt="Poster: a photograph of 1944 next to the 3D model"></a>
+  <a href="posters/poster-4.jpg"><img src="posters/small/poster-4.jpg" width="32%" alt="Poster: Velyka Perspektyvna Street in the winter of 1944"></a>
 </p>
 
 ## What happened here

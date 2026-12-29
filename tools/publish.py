@@ -68,10 +68,13 @@ def main():
                                       encoding="utf-8", newline="\n")
     shutil.copytree(Path(__file__).parent.parent / "pages", args.site, dirs_exist_ok=True)
     icons = (Path(__file__).parent / "icons.html").read_text(encoding="utf-8")
+    # The card that messengers show for a link. They keep it for long, so a new picture gets a new address.
+    version = hashlib.sha256((args.site / "card.jpg").read_bytes()).hexdigest()[:8]
+    preview = (Path(__file__).parent / "preview.html").read_text(encoding="utf-8").replace("card.jpg", f"card.jpg?{version}")
     for name in ("index.html", "photos.html"):
         page = args.site / name
         text = re.sub(r"[ \t]*<link[^>]*rel=[\"'](?:shortcut )?icon[\"'][^>]*>\n?", "", page.read_text(encoding="utf-8"))
-        page.write_text(text.replace("</head>", icons + "</head>", 1), encoding="utf-8", newline="\n")
+        page.write_text(text.replace("</head>", icons + preview + "</head>", 1), encoding="utf-8", newline="\n")
 
     # The browser keeps files for ten minutes: with their content in the address, a new page never meets an old loader.
     page = args.site / "index.html"

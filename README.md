@@ -1,5 +1,7 @@
 # Кіровоград, 8 січня 1944
 
+[![Танк 622 на вулиці Великій Перспективній, 3D-модель](pages/card.jpg)](https://unitydev-ai.github.io/kirovohrad-1944/)
+
 [English](#kirovohrad-8-january-1944)
 
 3D-реконструкція вулиці Великої Перспективної в Кіровограді (нині Кропивницький) після боїв за місто в січні 1944 року. Сцену зроблено за історичними фотографіями.
@@ -54,6 +56,8 @@
 ---
 
 # Kirovohrad, 8 January 1944
+
+[![Tank 622 on Velyka Perspektyvna Street, 3D model](posters/card-en.jpg)](https://unitydev-ai.github.io/kirovohrad-1944/)
 
 [Українською](#кіровоград-8-січня-1944)
 

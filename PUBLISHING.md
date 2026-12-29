@@ -10,4 +10,6 @@ GitHub takes no file over 100 MB, and Pages sends no `Content-Encoding` for file
 
 `pages/` is added to every release: `photos.html` lists the photographs with their sources and tells rights holders where to write.
 
+`pages/card.jpg` is the picture that messengers show for a link to the site; `tools/preview.html` holds its tags, which `publish.py` adds to the pages.
+
 `placeholder/` is the page to show when the scene has to be taken down.

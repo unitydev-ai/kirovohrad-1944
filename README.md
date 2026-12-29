@@ -8,6 +8,8 @@
 
 **[Відкрити сцену в браузері](https://unitydev-ai.github.io/kirovohrad-1944/)**
 
+**[Дивитися трейлер на YouTube](https://youtu.be/g-yhbrJX9CE)** (1 хвилина)
+
 <p>
   <a href="posters/poster-1.jpg"><img src="posters/small/poster-1.jpg" width="32%" alt="Постер: танк перед вигорілим будинком з аркою"></a>
   <a href="posters/poster-2.jpg"><img src="posters/small/poster-2.jpg" width="32%" alt="Постер: фото 1944 року поруч із 3D-моделлю"></a>
@@ -64,6 +66,8 @@
 A 3D reconstruction of Velyka Perspektyvna Street in Kirovohrad (now Kropyvnytskyi, Ukraine) after the battle for the city in January 1944. The scene is based on historical photographs.
 
 **[Open the scene in your browser](https://unitydev-ai.github.io/kirovohrad-1944/)**
+
+**[Watch the trailer on YouTube](https://youtu.be/g-yhbrJX9CE)** (1 minute)
 
 <p>
   <a href="posters/poster-1.jpg"><img src="posters/small/poster-1.jpg" width="32%" alt="Poster: the tank in front of the burnt-out building with the arch"></a>

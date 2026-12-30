@@ -70,9 +70,9 @@ A 3D reconstruction of Velyka Perspektyvna Street in Kirovohrad (now Kropyvnytsk
 **[Watch the trailer on YouTube](https://youtu.be/g-yhbrJX9CE)** (1 minute)
 
 <p>
-  <a href="posters/poster-1.jpg"><img src="posters/small/poster-1.jpg" width="32%" alt="Poster: the tank in front of the burnt-out building with the arch"></a>
-  <a href="posters/poster-2.jpg"><img src="posters/small/poster-2.jpg" width="32%" alt="Poster: a photograph of 1944 next to the 3D model"></a>
-  <a href="posters/poster-4.jpg"><img src="posters/small/poster-4.jpg" width="32%" alt="Poster: Velyka Perspektyvna Street in the winter of 1944"></a>
+  <a href="posters/poster-1-en.jpg"><img src="posters/small/poster-1-en.jpg" width="32%" alt="Poster: the tank in front of the burnt-out building with the arch"></a>
+  <a href="posters/poster-2-en.jpg"><img src="posters/small/poster-2-en.jpg" width="32%" alt="Poster: a photograph of 1944 next to the 3D model"></a>
+  <a href="posters/poster-4-en.jpg"><img src="posters/small/poster-4-en.jpg" width="32%" alt="Poster: Velyka Perspektyvna Street in the winter of 1944"></a>
 </p>
 
 ## What happened here

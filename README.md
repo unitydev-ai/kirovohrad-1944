@@ -25,8 +25,9 @@
 - Літати вулицею й роздивлятися танк, людей і будинки.
 - Переноситися туди, звідки зроблено старі знімки 1941 і 1944 років, і шторкою порівнювати знімок зі сценою.
 - Відкривати картки танка й будинків із короткою історією.
+- Перемикати погоду: хмарно, сонячно або хуртовина. Окремо можна ввімкнути вигляд старої плівки.
 
-Сцена має українську й англійську версії. Вона працює на комп'ютері й на телефоні. Перше завантаження важить близько 165 МБ, тому краще відкривати її через Wi-Fi. Керування описано в довідці, кнопка «?».
+Сцена має українську й англійську версії. Вона працює на комп'ютері й на телефоні. Перше завантаження важить близько 175 МБ, тому краще відкривати її через Wi-Fi. Керування описано в довідці, кнопка «?».
 
 ## Наскільки це точно
 
@@ -84,8 +85,9 @@ On 5 January 1944 the Red Army began its offensive towards Kirovohrad. On the ev
 - Fly along the street and look at the tank, the people and the buildings.
 - Go to the spots where the old photographs of 1941 and 1944 were taken, and drag a curtain to compare each photograph with the scene.
 - Open cards with a short history of the tank and the buildings.
+- Change the weather: cloudy, sunny or a blizzard. The look of old film can be switched on separately.
 
-The scene is available in Ukrainian and English. It runs on computers and phones. The first visit downloads about 165 MB, so Wi-Fi is a good idea. The controls are listed in the help, under the "?" button.
+The scene is available in Ukrainian and English. It runs on computers and phones. The first visit downloads about 175 MB, so Wi-Fi is a good idea. The controls are listed in the help, under the "?" button.
 
 ## How accurate it is
 

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kirovohrad 1944</title>
+  <link rel="preload" href="SofiaSansExtraCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="SofiaSans.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Sofia Sans Extra Condensed"; font-weight: 800; src: url("SofiaSansExtraCondensed-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Sofia Sans"; font-weight: 400 600; src: url("SofiaSans.woff2") format("woff2"); }
+
+    /* The layout is drawn for 1600 x 900; 1rem is 16 of its pixels and follows the window. */
+    html { font-size: max(11px, min(1vw, 1.7778vh)); }
+    html, body { margin: 0; height: 100%; background: #0e0f10; overflow: hidden; }
+    html { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+    canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none;
+             touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
+    #entry { position: fixed; inset: 0; overflow: hidden auto; color-scheme: dark; background: #0e0f10; color: #fff; font: 400 1.375rem/1.5 "Sofia Sans", sans-serif;
+             opacity: 1; transition: opacity 1.2s ease-in-out; }
+    #entry.gone { opacity: 0; pointer-events: none; }
+    #entry.waiting-for-fonts > * { visibility: hidden; }
+
+    #head { position: absolute; top: 0; left: 0; right: 0; text-align: center; }
+    #date, #city { position: absolute; left: 0; right: 0; margin: 0; transform-origin: 50% 0; transition: transform .5s ease-in-out; }
+    #date { top: 5rem; font: 800 8.25rem/.9 "Sofia Sans Extra Condensed", sans-serif; text-transform: uppercase; }
+    #city { top: 12.875rem; font: 400 2rem/1.2 "Sofia Sans", sans-serif; }
+    /* At first both are larger and in the middle of the window. */
+    #entry.title #date { transform: translateY(calc(50vh - 13.9rem)) scale(1.6364); }
+    #entry.title #city { transform: translateY(calc(50vh - 7.875rem)) scale(1.625); }
+
+    #story { width: 48.75rem; margin: 0 auto; padding: 17.625rem 0 3rem; transition: opacity .3s .5s; }
+    #entry.title #story { opacity: 0; visibility: hidden; }
+    #story p { margin: 0 0 1.125rem; }
+    #state { min-height: 3.5rem; margin-top: 3.25rem; text-align: center; font-weight: 600; line-height: 3.5rem; }
+    #message:not(:empty) + button:not([hidden]) { margin-left: 1.5rem; }
+
+    /* The pointers of the scene. */
+    #entry { cursor: url("Default32.png") 3 3, default; cursor: image-set(url("Default32.png") 1x, url("Default64.png") 2x) 3 3, default; }
+    button { font: inherit; border: 0; cursor: url("Click32.png") 11 3, pointer; cursor: image-set(url("Click32.png") 1x, url("Click64.png") 2x) 11 3, pointer; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    #go { height: 3.5rem; padding: 0 2rem; line-height: 3.5rem; font-weight: 600; background: #fff; color: #0e0f10; }
+    #go:hover { background: #e5493a; color: #fff; }
+
+    #languages { position: fixed; right: 3rem; bottom: 1.5rem; display: flex; gap: 1.5rem; }
+    #languages button { min-height: 48px; padding: 0; background: none; color: #b9bcbe; font-size: 1.125rem; font-weight: 600; }
+    #languages button:hover, #languages button[aria-pressed="true"] { color: #fff; }
+
+    #track { position: fixed; left: 0; right: 0; bottom: 0; height: 6px; background: #2a2c2e; }
+    #track[hidden], #go[hidden] { display: none; }
+    #bar { height: 100%; background: #e5493a; transform: scaleX(0); transform-origin: 0 0; transition: transform .2s linear; }
+
+    /* No room beside the text: the languages go under it. */
+    @media (max-width: 960px) {
+      #languages { position: static; justify-content: center; margin: 0 0 1.5rem; }
+      #entry.title #languages { position: fixed; left: 0; right: 0; bottom: 1.5rem; margin: 0; }
+    }
+    @media (max-width: 799px) {
+      html { font-size: 16px; }
+      #entry { font-size: 1.125rem; }
+      html:not(.phone) #head { --size: min(5.5rem, 17.4vw); }
+      #date { top: 3rem; font-size: var(--size); white-space: nowrap; }
+      #city { top: calc(3.75rem + .9 * var(--size)); font-size: 1.5rem; }
+      #entry.title #date { transform: translateY(calc(50vh - 7rem)); }
+      #entry.title #city { transform: translateY(calc(50vh - 7rem)); }
+      #story { width: calc(100% - 48px); padding-top: calc(7.5rem + .9 * min(5.5rem, 17.4vw)); }
+      #state { margin-top: 2rem; }
+      #message:not(:empty) + button:not([hidden]) { display: block; margin: .5rem auto 0; }
+    }
+    /* A phone: only the text scrolls, the button stays in reach. The class is set by the script below. */
+    #edges { position: fixed; visibility: hidden; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+    .phone { --left: max(var(--edge), env(safe-area-inset-left, 0px)); --right: max(var(--edge), env(safe-area-inset-right, 0px));
+             --above: env(safe-area-inset-top, 0px); --below: env(safe-area-inset-bottom, 0px); font-size: 16px; }
+    .phone.upright { --edge: 20px; --size: min(74px, 18.4vw); }
+    .phone.sideways { --edge: 16px; --size: 66px; --column: 300px; }
+    .phone:lang(en).upright { --size: min(74px, 17vw); }
+    .phone:lang(en).sideways { --size: 58px; }
+    .phone #entry { overflow: hidden; }
+    .phone #head { text-align: left; }
+    .phone #date, .phone #city { left: var(--left); right: auto; white-space: nowrap; transform-origin: 0 0; }
+    .phone #date { font-size: var(--size); }
+    .phone #city { font-size: 22px; }
+    .phone #languages, .phone #entry.title #languages { position: absolute; left: auto; right: var(--right); top: calc(12px + var(--above)); bottom: auto; margin: 0; }
+    .phone #languages button { min-width: 48px; font-size: 16px; }
+    .phone #story { position: absolute; display: flex; flex-direction: column; box-sizing: border-box; width: auto; margin: 0; padding: 0; }
+    .phone #paragraphs { flex: 1; min-height: 0; overflow: hidden auto; padding-right: 8px; overscroll-behavior: contain; }
+    .phone #paragraphs p:last-child { margin-bottom: 0; }
+    .phone #state { display: flex; flex-direction: column; justify-content: center; min-height: 52px; margin: 0; line-height: 1.3; }
+    .phone #go { width: 100%; height: 52px; margin: 0; padding: 0; line-height: 52px; font-size: 17px; }
+    .phone #message:not(:empty) + button:not([hidden]) { margin: 8px 0 0; }
+
+    .upright #date { top: calc(84px + var(--above)); }
+    .upright #city { top: calc(94px + .9 * var(--size) + var(--above)); }
+    .upright #entry.title #date, .upright #entry.title #city { transform: translateY(calc(50vh - 84px - var(--size))); }
+    .upright #story { left: var(--left); right: var(--right); top: calc(144px + .9 * var(--size) + var(--above)); bottom: calc(16px + var(--below)); font-size: 17px; line-height: 1.5; }
+    .upright #state { margin-top: 16px; }
+
+    .sideways #date { top: calc(24px + var(--above)); }
+    .sideways #city { top: calc(30px + .9 * var(--size) + var(--above)); }
+    .sideways #entry.title #date, .sideways #entry.title #city { transform: translateY(calc(50vh - 80px)); }
+    .sideways #languages, .sideways #entry.title #languages { left: var(--left); right: auto; top: calc(126px + var(--above)); }
+    .sideways #story { left: calc(var(--left) + var(--column) + 32px); right: var(--right); top: 0; bottom: 0; font-size: 16px; line-height: 1.45; }
+    .sideways #paragraphs { padding: 24px 8px 24px 0; }
+    .sideways #state { position: fixed; left: var(--left); bottom: calc(20px + var(--below)); width: 180px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #entry, #date, #city, #story, #bar { transition: none; }
+    }
+  </style>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="3D-модель вулиці Великої Перспективної в Кіровограді за фотографіями воєнного часу. A 3D model of a street in Kirovohrad in January 1944, built from wartime photographs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Велика Перспективна, 1944">
+  <meta property="og:description" content="3D-модель вулиці в Кіровограді за фотографіями воєнного часу. Відкривається в браузері.">
+  <meta property="og:image" content="https://unitydev-ai.github.io/kirovohrad-1944/card.jpg?9ef16dbe">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Танк 622 на засніженій вулиці Великій Перспективній">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://unitydev-ai.github.io/kirovohrad-1944/card.jpg?9ef16dbe">
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="edges"></div>
+  <main id="entry" class="title waiting-for-fonts">
+    <div id="head"><h1 id="date"></h1><p id="city"></p></div>
+    <div id="story">
+      <div id="paragraphs"></div>
+      <div id="state"><span id="message" role="status"></span><button id="go" type="button" hidden></button></div>
+    </div>
+    <div id="languages">
+      <button type="button" data-language="uk" lang="uk">Українська</button>
+      <button type="button" data-language="en" lang="en">English</button>
+    </div>
+    <div id="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+  </main>
+  <script>
+    // A phone is touched and narrow; the scene lays its interface out by the same rule, see PhoneScreen.cs.
+    const sharpness = Math.min(window.devicePixelRatio, 1.5), edges = document.getElementById("edges");
+    function readScreen() {
+      const root = document.documentElement, width = root.clientWidth, height = root.clientHeight;
+      const touch = matchMedia("(pointer: coarse)").matches, phone = touch && Math.min(width, height) < 500;
+      root.classList.toggle("phone", phone);
+      root.classList.toggle("upright", phone && height >= width);
+      root.classList.toggle("sideways", phone && height < width);
+      const style = getComputedStyle(edges);
+      return [touch ? 1 : 0, phone ? 1 : 0, sharpness, ...["Left", "Top", "Right", "Bottom"].map(side => parseFloat(style["padding" + side]) || 0)].join(" ");
+    }
+    readScreen();
+
+    // Unity 6000.7 answers a touch from a call that JSPI does not let suspend, and the page stops with "SuspendError".
+    // Without JSPI it takes the way it has for the browsers that lack it.
+    if (window.WebAssembly) { delete WebAssembly.promising; delete WebAssembly.Suspending; }
+
+    // Unity measures the refresh rate of the screen in every frame for as long as the page is open, and leaves more garbage than all the rest of the page.
+    // The first seconds are enough: later its loop, known by the name of its function, gets no more frames.
+    {
+      const request = window.requestAnimationFrame;
+      let left = 900;
+      window.requestAnimationFrame = callback => {
+        if (callback.length > 0 || !String(callback).includes("rafUpdateLoop") || --left > 0) return request.call(window, callback);
+        window.requestAnimationFrame = request;
+        return 0;
+      };
+    }
+    (async () => {
+      const titleTime = 2500, fadeTime = 1200, storageKey = "Kirovohrad.Language";
+      const find = id => document.getElementById(id);
+      const entry = find("entry"), go = find("go"), canvas = find("unity-canvas");
+      const languageButtons = [...document.querySelectorAll("[data-language]")];
+      let texts, instance, progress = 0, state = "loading", open = true;
+
+      let language = null;
+      try { language = localStorage.getItem(storageKey); } catch { }   // storage may be blocked
+      if (language !== "uk" && language !== "en") language = navigator.language.toLowerCase().startsWith("uk") ? "uk" : "en";
+
+      function show() {
+        document.documentElement.lang = language;
+        for (const button of languageButtons) button.setAttribute("aria-pressed", button.dataset.language === language);
+        if (!texts || !open) return;   // the entry is gone once the scene has opened
+        const words = texts[language], percent = Math.floor(progress * 100);
+        find("date").textContent = words.date;
+        find("city").textContent = words.city;
+        find("paragraphs").replaceChildren(...words.story.map(text => Object.assign(document.createElement("p"), { textContent: text })));
+        find("track").setAttribute("aria-label", words.loading.replace(/,?\s*\{0\}\s*%/, ""));
+        showState(words, percent);
+      }
+
+      function showState(words, percent) {
+        find("message").textContent = state === "loading" ? (progress < 1 ? words.loading.replace("{0}", percent) : words.preparing) : state === "failed" ? words.failed : "";
+        find("bar").style.transform = `scaleX(${progress})`;
+        find("track").setAttribute("aria-valuenow", percent);
+        find("track").hidden = state !== "loading";
+        go.hidden = state === "loading";
+        go.textContent = state === "failed" ? words.again : words.start;
+      }
+
+      /// Called by the page and, when the language is switched in the scene, by Unity.
+      window.keepLanguage = code => {
+        language = code;
+        try { localStorage.setItem(storageKey, code); } catch { }
+        show();
+      };
+
+      function setState(next) {
+        state = next;
+        if (state === "failed") entry.classList.remove("title");
+        if (texts) showState(texts[language], Math.floor(progress * 100));
+      }
+
+      function fail(error) {
+        console.error(error);
+        setState("failed");
+      }
+
+      function enter() {
+        if (state === "failed") return location.reload();
+        if (state !== "ready" || !open) return;
+        open = false;
+        instance.SendMessage("Sounds", "Begin");
+        entry.classList.add("gone");
+        setTimeout(() => entry.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : fadeTime);
+        canvas.focus();
+      }
+
+      let sent;
+      function sendScreen() {
+        const now = readScreen();
+        if (instance && now !== sent) instance.SendMessage("Interface", "SetScreen", sent = now);
+      }
+      // The cutouts change places a moment after the window does.
+      for (const type of ["resize", "orientationchange"]) window.addEventListener(type, () => { sendScreen(); setTimeout(sendScreen, 300); });
+      matchMedia("(pointer: coarse)").addEventListener("change", sendScreen);
+
+      go.addEventListener("click", enter);
+      // At the first visit the picture of the pointer may come after the pointer is already over the button, and a browser that is busy with the start
+      // of the scene does not look at it again. The pictures are loaded ahead, and the button changes its pointer once they and the scene are ready.
+      const pointers = ["Default32.png", "Default64.png", "Click32.png", "Click64.png"].map(name => Object.assign(new Image(), { src: name }));
+      function renewPointer() {
+        go.style.cursor = "pointer";
+        requestAnimationFrame(() => requestAnimationFrame(() => { go.style.cursor = ""; }));
+      }
+      go.addEventListener("pointerenter", renewPointer);
+      Promise.allSettled(pointers.map(picture => picture.decode())).then(renewPointer);
+      // Fingers on the scene fly the camera, they do not zoom the page or open its menu.
+      for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, e => { if (!open) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener("contextmenu", e => e.preventDefault());
+      for (const button of languageButtons) button.addEventListener("click", () => {
+        window.keepLanguage(button.dataset.language);
+        if (instance) instance.SendMessage("Interface", "SetLanguage", language);
+      });
+      // Registered before Unity adds its own listeners: until the scene opens, keys belong to this page.
+      for (const type of ["keydown", "keypress", "keyup"]) window.addEventListener(type, e => {
+        if (!open) return;
+        e.stopImmediatePropagation();
+        if (type !== "keydown" || e.repeat || (e.key !== "Enter" && e.key !== " ") || e.target.closest?.("button")) return;
+        if (state === "loading") return;
+        e.preventDefault();
+        enter();
+      }, true);
+
+      show();
+      const loadedTexts = fetch("texts.json?01f79d5e").then(answer => { if (!answer.ok) throw new Error("texts.json: " + answer.status); return answer.json(); });
+      startUnity();
+      try { texts = await loadedTexts; } catch (error) { return fail(error); }
+      show();
+      await Promise.race([Promise.all([document.fonts.load('800 1em "Sofia Sans Extra Condensed"', "1Я"), document.fonts.load('400 1em "Sofia Sans"', "1Я")]).catch(() => { }),
+                          new Promise(done => setTimeout(done, 1500))]);
+      entry.classList.remove("waiting-for-fonts");
+      setTimeout(() => entry.classList.remove("title"), state === "failed" ? 0 : titleTime);
+
+      function startUnity() {
+        // The scene shows itself once behind the entry, so that nothing is left to compile in flight. A page in a hidden tab does not wait for it.
+        const drawn = new Promise(done => { window.sceneIsDrawn = done; });
+        const loader = document.createElement("script");
+        loader.src = "Build/Web.loader.js?112ef26b";
+        loader.onerror = () => fail("The loader was not found");
+        loader.onload = () => createUnityInstance(canvas, {
+          dataUrl: "Build/Web.data.unityweb",
+          frameworkUrl: "Build/Web.framework.js.unityweb",
+          codeUrl: "Build/Web.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "unitydev-ai",
+          productName: "Kirovohrad 1944",
+          productVersion: "0.1.0",
+          devicePixelRatio: sharpness,
+        }, value => {
+          progress = Math.max(progress, value);
+          if (texts) showState(texts[language], Math.floor(progress * 100));
+        }).then(async created => {
+          instance = window.unityInstance = created;
+          instance.SendMessage("Interface", "SetLanguage", language);
+          sendScreen();
+          await Promise.race([drawn, new Promise(done => setTimeout(done, 5000))]);
+          setState("ready");
+          for (const delay of [0, 500, 1500]) setTimeout(renewPointer, delay);
+        }).catch(fail);
+        document.body.append(loader);
+      }
+    })();
+  </script>
+</body>
+</html>
